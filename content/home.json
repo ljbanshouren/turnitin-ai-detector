@@ -69,19 +69,25 @@
     {
       "id": "example",
       "title": "Reading a finding",
-      "body": "Consider an essay whose introduction is flagged while its discussion is not. This is an interpretation example, not a measured result from a sample essay.",
+      "body": "Concerned about a Turnitin AI detection false positive? This tool's independent findings are not official Turnitin findings, and a flag alone cannot prove authorship. Use the passage location and assessed coverage as starting points for human review, not a verdict.",
+      "items": [
+        {
+          "title": "Illustrative original paragraph — not a detector result",
+          "body": "A library's quiet floor and group rooms serve different study needs. For a project on study spaces, I would compare how each area supports individual reading and shared discussion. I would also distinguish observations from students' reported preferences before drawing a conclusion."
+        }
+      ],
       "steps": [
         {
-          "title": "Locate the introduction",
-          "body": "Read the highlighted passage with the paragraph before and after it. A conventional opening may serve a legitimate purpose; decide whether it actually communicates your argument clearly."
+          "title": "Locate it in the original text",
+          "body": "For your own completed review, use the finding's original-text location to find the exact paragraph. In this illustration, search for “A library's quiet floor” in the draft and read the surrounding paragraphs. No assessment or flag is claimed for this example."
         },
         {
-          "title": "Check the substance",
-          "body": "Trace factual statements to your notes and sources. If a citation does not support the claim, correct that mismatch for the reader rather than replacing words merely to change a detection signal."
+          "title": "Check assessed coverage",
+          "body": "Read the coverage status to confirm whether that paragraph and the rest of your draft were assessed. An unchecked passage is not an unflagged passage; retry incomplete processing before drawing conclusions about the document."
         },
         {
-          "title": "Record your reasoning",
-          "body": "Keep an explanation of any substantive revision with the working draft. A clearer argument and a supported citation are reasons for an edit; a lower detector reading alone is not."
+          "title": "Compare genuine revisions and sources",
+          "body": "Compare the passage with your real draft revision history and source notes. For a paragraph like this one, check when the study-space comparison entered your drafts and which observation or source supports each claim. Correct unsupported claims for the reader, not merely to change a detection signal."
         }
       ]
     },
@@ -149,7 +155,7 @@
     },
     {
       "question": "Should I keep notes and earlier drafts?",
-      "answer": "Yes, keep the materials that genuinely document your process: research notes, source references and earlier drafts. They can help you explain how an argument developed. Do not manufacture a writing history to match a detector result."
+      "answer": "Yes. If you suspect a false positive, preserve genuine earlier versions, revision history, research notes and source references. These can help explain how your argument developed. Ask your instructor which passages and course rules concern them, then compare those passages with your actual records. Never manufacture a writing history to match a detector result."
     },
     {
       "question": "Does paying improve detection accuracy?",

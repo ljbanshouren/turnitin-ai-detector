@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d80b8de173f904f1bd16617574bc22d99e996723e9cfbafe54f3893c74d63ca6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-03"
+      "lastModified": "2026-12-14"
     },
     {
       "path": "/pricing/",
@@ -1336,6 +1336,5 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "vwVQD1ryVxxtgJ6V8I6Q_5e5jSRRPo6Vdh9VnmPaiQQ"
 }
