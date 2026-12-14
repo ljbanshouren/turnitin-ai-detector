@@ -11,14 +11,19 @@ async function checkedAsset(file: typeof manifest.files[number], update: (n:numb
  const bytes=new Uint8Array(file.bytes);let size=0;
  if(stored){bytes.set(new Uint8Array(await stored.arrayBuffer()));size=file.bytes;update(size);}
  else {
-  const step=16*1024*1024;
+  const step=4*1024*1024;let stalls=0;
   while(size<file.bytes){
-   const end=Math.min(size+step,file.bytes)-1;
-   const response=await fetch(url,{headers:{Range:`bytes=${size}-${end}`}});
-   if(!response.ok||!response.body)throw Error('model_download_failed');
-   const reader=response.body.getReader();const start=size;
-   for(;;){const {done,value}=await reader.read();if(done)break;bytes.set(value,size);size+=value.length;update(size);}
-   if(size!==end+1||size===start)throw Error('model_download_incomplete');
+   const start=size,end=Math.min(size+step,file.bytes)-1;
+   // Resume interrupted bodies from the last received byte, with a distinct
+   // cache key per range. The full SHA-256 below remains the integrity gate.
+   try {
+    const response=await fetch(`${url}?segment=${start}-${end}`,{cache:'no-store',headers:{Range:`bytes=${start}-${end}`}});
+    if(response.status!==206||!response.body||!response.headers.get('content-range')?.startsWith(`bytes ${start}-`))throw Error('model_download_failed');
+    const reader=response.body.getReader();
+    try {for(;;){const {done,value}=await reader.read();if(done)break;if(size+value.length>end+1)throw Error('model_range_overflow');bytes.set(value,size);size+=value.length;update(size);}}
+    finally {reader.releaseLock();}
+   } catch { /* Retry a truncated or interrupted range without discarding it. */ }
+   if(size===start){if(++stalls>=4)throw Error('model_download_failed');await new Promise(resolve=>setTimeout(resolve,stalls*500));}else stalls=0;
   }
  }
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
@@ -34,9 +39,10 @@ async function load(progress:(p:Progress)=>void){
  progress({stage:'prepare',fraction:.46,completed:0,total:1});
  const ort=await import('onnxruntime-web/wasm');
  ort.env.wasm.wasmPaths='/runtime/';ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
- const { AutoTokenizer,env }=await import('@huggingface/transformers');
- env.allowRemoteModels=false; env.allowLocalModels=true;env.localModelPath='/models/';env.useBrowserCache=true;
- const tokenizer=await AutoTokenizer.from_pretrained(manifest.deployment_version);
+ const { DebertaV2Tokenizer }=await import('@huggingface/transformers');
+ // Use the verified JSON bytes, not a second potentially truncated HTTP fetch.
+ const jsonAsset=(name:string)=>JSON.parse(new TextDecoder().decode(assets[manifest.files.findIndex(f=>f.path.endsWith('/'+name))]));
+ const tokenizer=new DebertaV2Tokenizer(jsonAsset('tokenizer.json'),jsonAsset('tokenizer_config.json'));
  const session=await ort.InferenceSession.create(assets[0],{executionProviders:['wasm'],graphOptimizationLevel:'all'});
  return {session,tokenizer};
  })().catch(e=>{ready=undefined;throw e;});

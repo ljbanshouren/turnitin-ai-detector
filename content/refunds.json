@@ -8,7 +8,7 @@
     {
       "id": "cancel-renewal",
       "title": "Cancel your renewal",
-      "body": "Manage your subscription from [your account](/account/) before its next renewal. Cancellation does not itself refund an existing payment.",
+      "body": "For help managing an existing subscription before its next renewal, use the [contact page](/contact/). Cancellation does not itself refund an existing payment.",
       "items": [
         {
           "title": "Remaining paid access",
