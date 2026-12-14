@@ -1,3 +1,4 @@
+import { events } from './backend/events.mjs';
 import { models } from './backend/models.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
@@ -116,9 +117,9 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const pathname = new URL(request.url).pathname;
-    // Free launch exposes model distribution only; no auth or payment endpoints.
+    // Free launch exposes measurement and model distribution, never auth or payments.
     const response = pathname.startsWith('/api/')
-      ? (await models(request, env) || Response.json({ error: 'not_found' }, { status: 404 }))
+      ? (await events(request, env) || await models(request, env) || Response.json({ error: 'not_found' }, { status: 404 }))
       : (await models(request, env) || await env.ASSETS.fetch(request));
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
