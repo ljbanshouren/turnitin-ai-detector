@@ -20,7 +20,7 @@ const primary = {
   questions: 'Frequently asked questions',
   skip: 'Skip to content', signIn: 'Sign in', menu: 'Menu', credit: 'Built with ShipSite',
   draft: 'Paste your English draft', placeholder: 'Paste the draft you want to review…', choose: 'Choose TXT',
-  start: 'Review my draft', missing: 'Add a draft to review', working: 'Reviewing your draft…', clear: 'Clear draft',
+  start: 'Review my draft', missing: 'Add English text or choose a TXT file.', working: 'Reviewing your draft…', clear: 'Clear draft',
   words: 'words', short: 'Short passages provide limited context. You can still continue.',
   local: 'Independent precheck. Not affiliated with Turnitin. Findings are not proof of misconduct.',
   downloadStage: 'Downloading verified model', prepareStage: 'Preparing the model on your device',

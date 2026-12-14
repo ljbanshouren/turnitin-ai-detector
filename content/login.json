@@ -5,10 +5,9 @@
   "heroText": "Sign in to Turnitin AI Detector to connect your paid workflow access to your account. You do not need to sign in to try the free draft precheck.",
   "ctas": [
     {
-      "label": "Continue with Google",
-      "href": "/login/",
-      "primary": true,
-      "action": "google_login"
+      "label": "Start free draft review",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [

@@ -5,36 +5,9 @@
   "heroText": "Independent AI detector pricing for occasional draft checks, regular revisions or several writing projects. Start with [a draft review](/), then pay only if you need a more organized workflow.",
   "ctas": [
     {
-      "label": "Get Plus monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "plus",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Plus yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "label": "Start free draft review",
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
