@@ -1,0 +1,60 @@
+{
+  "title": "Turnitin AI Detector — Payment Status",
+  "description": "Check your payment status and return to your draft review. Find guidance if confirmation is pending or your payment could not be verified.",
+  "h1": "Payment status",
+  "heroText": "Your payment status depends on confirmation from the payment service. Returning here alone does not confirm a purchase; wait for the verified outcome before paying again.",
+  "ctas": [
+    {
+      "label": "Return to draft review",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "payment-outcome",
+      "title": "Payment outcome",
+      "body": "Use the message that matches your verified payment status.",
+      "items": [
+        {
+          "title": "Payment confirmed",
+          "body": "Your payment is confirmed. Your purchased access is ready."
+        },
+        {
+          "title": "Confirmation pending",
+          "body": "We are still waiting for payment confirmation. You do not need to start another checkout while this payment is being checked."
+        },
+        {
+          "title": "Checkout not completed",
+          "body": "This checkout did not complete a purchase. Review [plans and pricing](/pricing/) if you want to try again."
+        },
+        {
+          "title": "Unable to verify",
+          "body": "We could not verify this checkout. This does not establish whether a charge occurred; check your payment record before making another attempt."
+        }
+      ]
+    },
+    {
+      "id": "continue-your-review",
+      "title": "Continue your review",
+      "body": "Resume paragraph analysis to identify passages for human review, not to prove AI writing; detection limits still apply after a purchase."
+    },
+    {
+      "id": "payment-help",
+      "title": "Need payment help?",
+      "body": "Use the [contact form](/contact/) for a missing purchase or unexpected charge. Include the checkout reference if available, the payment date, and the status shown here; never send card details or your draft text."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/checkout/return/#webpage",
+        "url": "https://site.example/checkout/return/",
+        "name": "Turnitin AI Detector — Payment Status",
+        "description": "Check your payment status and return to your draft review."
+      }
+    ]
+  }
+}

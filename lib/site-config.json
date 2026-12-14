@@ -1,0 +1,1316 @@
+{
+  "title": "Turnitin AI Detector — Independent Draft Precheck",
+  "description": "Review English drafts on your device with passage-level signals and clear limits. Independent draft precheck, not affiliated with Turnitin.",
+  "brandName": "Turnitin AI Detector",
+  "domain": "turnitin-ai-detector.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Turnitin AI Detector — Free Independent Draft Precheck",
+    "description": "Turnitin AI Detector offers free independent detection for English drafts. Review passage locations and coverage on your device, not an official Turnitin score.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Draft check",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "63bffa1f4e50c48a76b3684e1bb569738ffc15ccbd283f8c99b0787db216d5e5",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d80b8de173f904f1bd16617574bc22d99e996723e9cfbafe54f3893c74d63ca6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Independent AI detector pricing",
+    "description": "Compare independent AI detector pricing for individual draft workflows. Choose Free, Plus or Pro, with monthly and annual subscriptions.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "dd75559b2202ba10bb3ac5153a3ae0f175d923a0ecdc9036b04f82d3e0c00928",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:048023a4cccff591b77b1086e9d67a027af40c6b32854b1084cf6eb45f0effa4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Turnitin AI Detector — Independent Service",
+    "description": "About Turnitin AI Detector: who runs this independent draft review service, how assessments are made, and what they cannot establish.",
+    "index": false,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9dac39a89496e191a1a2f9ad60f53bd254e29ed369a84cc5f27bddf702a201dc",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c0c20abd797ca0c41ef6b428883d65b811172a92d759f513aad9055ab43c8c12",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Turnitin AI Detector Support",
+    "description": "Contact Turnitin AI Detector about a draft assessment, billing, a missing feature or a privacy request. Include the details needed to investigate.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "12431dfd73d94195bc1a90a0b2e8ecfcd26d558353f0300bb1d7ef3475f1cf07",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:2e662cc1a70f2fd6e4cce09875b31e2213f7f591dc66d106f0914ac2bf884bc3",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Turnitin AI Detector Privacy Policy",
+    "description": "Read how Turnitin AI Detector handles draft text, account and payment information, contact messages and privacy requests.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8c27c412b1bed44df5d61fb11c64f7805e4cadd7f283d7accd87b5fc3fad26e7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4502a0a089ba2e57bc6ae4b9ad01302c4c1163acf5990783774c6172857bc611",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Turnitin AI Detector Terms of Use",
+    "description": "Terms for using Turnitin AI Detector, including authorized draft review, assessment limits, independent status and paid account responsibilities.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "22ea555d41352dc378ae971c05b53e9f80fa01f37f896bd11b2686e3fbc7c184",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c62838431dcaa7fdaedffa0152295795dad1ad18028d96610e72cc624e78899c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/refunds/",
+    "contentKey": "refunds",
+    "title": "Turnitin AI Detector Refunds and Cancellation",
+    "description": "How to cancel a Turnitin AI Detector renewal, request review of a charge and provide the information needed for a refund request.",
+    "index": false,
+    "canonical": "/refunds/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refunds/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b428389eceee37fda846b35aba0633d860f0f762d541d6ea89fe4e6bba585530",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:7be1022968387bb7830f355ca8c33d214595c62227ba0e35ceebd6f9b9b0630d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  },
+  {
+    "path": "/checkout/return/",
+    "contentKey": "checkout_return",
+    "title": "Turnitin AI Detector — Payment Status",
+    "description": "Check your payment status and return to your draft review. Find guidance if confirmation is pending or your payment could not be verified.",
+    "index": false,
+    "canonical": "/checkout/return/",
+    "navLabel": "Payment status",
+    "role": "feature",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/checkout/return/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "93dae5a2a2e61d7befe783baa3d5d104826e21f5c7ae28efc7cbd27611168152",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:47699f49426fe9006fe105aca0b228f4296d495e26d1a401cbc8704c402ab323",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-03"
+  }
+],
+  "nav": [
+  {
+    "label": "Draft check",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#65c8cf",
+  "surface": "#ffffff",
+  "text": "#102d32",
+  "accent": "#163f45",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "example",
+    "limits",
+    "workflow",
+    "faq",
+    "closing"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.333,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#65c8cf",
+    "surface": "#ffffff",
+    "text": "#102d32",
+    "accent": "#163f45",
+    "secondary": "#c9eef0",
+    "gradient": {
+      "angle": 150,
+      "from": "#5cb8be",
+      "to": "#4d9fa6"
+    },
+    "font": "'Public Sans', Arial, sans-serif",
+    "headingFont": "'Public Sans', Arial, sans-serif"
+  },
+  "variantDefaults": {
+    "tool": "",
+    "actions": "",
+    "footer": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.1,
+      "section": 1
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.7,
+      "distance": 0.7,
+      "ease": "ease-out"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "A signal needs its context.",
+    "lede": "Review English drafts on your device with passage locations, model confidence and coverage for your own closer review."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "紧凑开头，品牌承诺为主标题，关键词为工具标题"
+      },
+      {
+        "type": "tool",
+        "variant": "单一白色有界工作区；原文常驻，真实结果出现才展开原文选区括号与解释；其他工作流工具与此工具共用唯一工作区",
+        "source": "tool",
+        "emphasis": "lead",
+        "capability": "draft-analysis"
+      },
+      {
+        "type": "tool",
+        "variant": "仅用户请求Compare时取代单篇输入；其他时刻不渲染此表单",
+        "source": "tool",
+        "capability": "draft-compare"
+      },
+      {
+        "type": "tool",
+        "variant": "仅用户请求Batch时取代单篇输入；其他时刻不渲染此表单",
+        "source": "tool",
+        "capability": "draft-batch"
+      },
+      {
+        "type": "tool",
+        "variant": "只在完成分析后出现于同一卡片的结果工具条，不再造独立工作区",
+        "source": "tool",
+        "capability": "review-record"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "source": "how-it-works",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "source": "example",
+        "children": [
+          {
+            "type": "prose"
+          },
+          {
+            "type": "media"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "prose",
+            "source": "limits",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "source": "limits",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "workflow"
+      },
+      {
+        "type": "faq",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "单个 Review my draft 链接指向 /#tool",
+        "source": "closing"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "冻结主标题Turnitin AI Detector与一句解释"
+        },
+        {
+          "type": "tool",
+          "variant": "唯一白色工作区，默认单篇输入，有结果才展开原文选区括号与解释",
+          "source": "tool",
+          "emphasis": "lead",
+          "capability": "draft-analysis"
+        },
+        {
+          "type": "tool",
+          "variant": "用户请求Compare时替换同一工作区输入，不新增独立面板",
+          "source": "tool",
+          "capability": "draft-compare"
+        },
+        {
+          "type": "tool",
+          "variant": "用户请求Batch时替换同一工作区输入，不新增独立面板",
+          "source": "tool",
+          "capability": "draft-batch"
+        },
+        {
+          "type": "tool",
+          "variant": "仅完成后在结果工具条出现，授权后下载",
+          "source": "tool",
+          "capability": "review-record"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "source": "how-it-works",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "source": "how-it-works",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "source": "example",
+          "children": [
+            {
+              "type": "prose"
+            },
+            {
+              "type": "media"
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "prose",
+              "source": "limits",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "source": "limits",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "workflow"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "Review my draft 指向 /#tool",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "cards",
+          "variant": "真实交互定价卡：默认月付，切换年付替换数字与结账套餐，Free/Plus/Pro同屏，Plus推荐",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "信任信息，无重复购买按钮",
+          "source": "primary-cta"
+        },
+        {
+          "type": "media",
+          "source": "primary-cta"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "method"
+        },
+        {
+          "type": "media",
+          "source": "method"
+        },
+        {
+          "type": "prose",
+          "source": "scope"
+        },
+        {
+          "type": "prose",
+          "source": "operator"
+        },
+        {
+          "type": "actions",
+          "variant": "保留冻结文案中的草稿检查与联系入口"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "actions",
+          "variant": "真实 data-shipsite-contact 消息表单，邮箱、主题、消息和 Send message，发送前后服务端"
+        },
+        {
+          "type": "prose",
+          "source": "message-details"
+        },
+        {
+          "type": "media",
+          "source": "message-details"
+        },
+        {
+          "type": "prose",
+          "source": "support-boundaries"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "draft-content"
+        },
+        {
+          "type": "prose",
+          "source": "service-records"
+        },
+        {
+          "type": "prose",
+          "source": "privacy-requests"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "authorized-use"
+        },
+        {
+          "type": "prose",
+          "source": "assessment-limits"
+        },
+        {
+          "type": "prose",
+          "source": "independent-status"
+        },
+        {
+          "type": "prose",
+          "source": "paid-use"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refunds/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "prose",
+          "source": "cancel-renewal"
+        },
+        {
+          "type": "prose",
+          "source": "request-refund"
+        },
+        {
+          "type": "prose",
+          "source": "before-purchasing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/login/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip",
+          "variant": "真实登录状态与 Continue with Google 组成身份操作，真实回调后显示身份；取消或失败可重试",
+          "source": "account-identity"
+        },
+        {
+          "type": "actions",
+          "variant": "Continue with Google 启动真实登录，保留返回任务"
+        },
+        {
+          "type": "media",
+          "source": "account-identity"
+        },
+        {
+          "type": "prose",
+          "source": "sign-in-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "从会话服务读取套餐、工作流与记录余量、重置日；加载时无假零",
+          "source": "entitlement-status",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "actions",
+          "variant": "显示真实续费日期与 Cancel renewal，服务端确认后显示生效日，失败可重试",
+          "source": "renewal-management"
+        },
+        {
+          "type": "media",
+          "source": "renewal-management"
+        },
+        {
+          "type": "prose",
+          "source": "account-unavailable"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/checkout/return/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero"
+        },
+        {
+          "type": "statusStrip",
+          "variant": "服务器核实后仅显示confirmed/pending/not-completed/unverified之一；未知不写成功",
+          "source": "payment-outcome"
+        },
+        {
+          "type": "actions",
+          "variant": "Return to draft review 恢复同设备内存草稿，刷新丢失时明确重新输入",
+          "source": "continue-your-review"
+        },
+        {
+          "type": "media",
+          "source": "continue-your-review"
+        },
+        {
+          "type": "prose",
+          "source": "payment-help"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "draft-analysis",
+    "title": "Review my draft",
+    "jtbd": "Analyze pasted or TXT English drafts on-device with desklib/ai-text-detector-v1.01, returning original-text passage locations, model confidence, coverage and review guidance, not an official Turnitin score.",
+    "inputs": [
+      {
+        "id": "draft",
+        "kind": "text",
+        "label": "English draft",
+        "placeholder": "Paste your English draft here",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "英语作业约1000词、8段，通常粘贴或约7KB TXT，最多20000词"
+        }
+      },
+      {
+        "id": "txt",
+        "kind": "file",
+        "label": "Choose TXT",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "UTF-8英语草稿TXT，约1000词8段，最大20000词；保留空行与原文偏移"
+        }
+      }
+    ],
+    "output": {
+      "label": "Passage review",
+      "description": "真实模型逐段信心与原文起止位置；全文覆盖与未处理范围；实际模型部署版本和量化版本；人工复核解释。不生成官方分数，不把平均信心当篇幅比例。首次启动才下载缓存量化包；真实字节与阶段进度可见，普通手机WASM回退，耗时未测。"
+    },
+    "acceptance": [
+      {
+        "id": "pasted",
+        "given": {
+          "draft": "The library extended its opening hours during the examination period. I used the quiet room to compare my notes with the assigned readings.\n\nThe change helped students who worked during the afternoon. However, the survey did not include everyone who used the building."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Coverage"
+          },
+          {
+            "kind": "contains",
+            "value": "Model confidence"
+          },
+          {
+            "kind": "contains",
+            "value": "desklib/ai-text-detector-v1.01"
+          },
+          {
+            "kind": "contains",
+            "value": "Paragraph 2"
+          },
+          {
+            "kind": "contains",
+            "value": "not as proof"
+          }
+        ]
+      },
+      {
+        "id": "txt-input",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "The library is open today."
+          },
+          {
+            "kind": "contains",
+            "value": "Coverage"
+          },
+          {
+            "kind": "contains",
+            "value": "Model confidence"
+          }
+        ],
+        "files": {
+          "txt": {
+            "name": "draft.txt",
+            "mimeType": "text/plain",
+            "base64": "VGhlIGxpYnJhcnkgaXMgb3BlbiB0b2RheS4="
+          }
+        }
+      },
+      {
+        "id": "missing-input",
+        "given": {
+          "draft": ""
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add English text or choose a TXT file."
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "草稿不上传；从固定版本托管包加载公开模型及运行库，模型缓存不含正文；全文结果默认只留页面内存。粘贴与TXT二选一，有两者时明确提示当前使用文件，替换前确认。"
+  },
+  {
+    "id": "draft-compare",
+    "title": "Compare drafts",
+    "jtbd": "Compare two English draft versions on-device, returning text changes and actual detector signals for both versions with original-text passage locations.",
+    "inputs": [
+      {
+        "id": "before",
+        "kind": "text",
+        "label": "Earlier draft",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "两份英语作业修订版，每份通常1000词8段，最大20000词"
+        }
+      },
+      {
+        "id": "after",
+        "kind": "text",
+        "label": "Revised draft",
+        "required": true,
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "同一英语作业的后续修订版，通常1000词8段，最大20000词"
+        }
+      }
+    ],
+    "output": {
+      "label": "Version comparison",
+      "description": "两个版本均实际检测；逐词变化与各自原文范围、信心、覆盖；不把信号下降解释为改写成功。服务验证付费并预留两次工作流额度；失败释放对应预留。"
+    },
+    "acceptance": [
+      {
+        "id": "two-versions",
+        "given": {
+          "before": "The library closes at six. Students need a quiet place to study after work.",
+          "after": "The library closes at eight. Students need a quiet place to study after work."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "six"
+          },
+          {
+            "kind": "contains",
+            "value": "eight"
+          },
+          {
+            "kind": "contains",
+            "value": "Earlier draft"
+          },
+          {
+            "kind": "contains",
+            "value": "Revised draft"
+          },
+          {
+            "kind": "contains",
+            "value": "Model confidence"
+          },
+          {
+            "kind": "contains",
+            "value": "Coverage"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "正文及差异留在设备；服务器只验证身份与计次，不收草稿。测试使用服务端授权的Plus测试会话，不以地址参数或本地存储授权。"
+  },
+  {
+    "id": "draft-batch",
+    "title": "Review batch",
+    "jtbd": "Analyze a batch of English drafts sequentially on-device, returning a separate passage-level assessment and coverage status for each draft.",
+    "inputs": [
+      {
+        "id": "drafts",
+        "kind": "file",
+        "label": "Choose TXT drafts",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "document",
+          "profile": "英语TXT作业组，每份约1000词8段；Plus最多5份，Pro最多20份，每份最多20000词"
+        }
+      }
+    ],
+    "output": {
+      "label": "Batch reviews",
+      "description": "逐个顺序运行固定模型；每个文件独立进度、段落原文范围、模型信心、覆盖和错误；前项完成立即可读，不等整组。按文档预留额度，失败退还。"
+    },
+    "acceptance": [
+      {
+        "id": "batch-files",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "library.txt"
+          },
+          {
+            "kind": "contains",
+            "value": "Coverage"
+          },
+          {
+            "kind": "contains",
+            "value": "Model confidence"
+          },
+          {
+            "kind": "contains",
+            "value": "Paragraph 1"
+          }
+        ],
+        "files": {
+          "drafts": {
+            "name": "library.txt",
+            "mimeType": "text/plain",
+            "base64": "VGhlIGxpYnJhcnkgaXMgb3BlbiB0b2RheS4="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "顺序处理降低内存，正文不上传；服务端授权Plus或Pro后才可开始批量。多文件验收按规范上传两个文件副本并分别显示结果。"
+  },
+  {
+    "id": "review-record",
+    "title": "Download HTML record",
+    "jtbd": "Generate an authorized downloadable HTML review record from completed draft assessments, including passage locations, engine version, processing scope and independent-service disclosures.",
+    "inputs": [],
+    "output": {
+      "label": "HTML review record",
+      "description": "完成分析后从当前真实结果生成UTF-8 HTML，服务器验证记录权限并预留记录额度，浏览器生成并下载draft-review.html；含原文位置、信心、覆盖、版本和独立身份说明，可离线读取和打印。无授权不得生成付费记录，免费复制不受影响。"
+    },
+    "acceptance": [
+      {
+        "id": "record-download",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Independent draft precheck. Not affiliated with Turnitin."
+          },
+          {
+            "kind": "contains",
+            "value": "desklib/ai-text-detector-v1.01"
+          },
+          {
+            "kind": "contains",
+            "value": "Coverage"
+          }
+        ],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "download",
+            "target": "Download HTML record",
+            "minBytes": 500,
+            "type": "html"
+          }
+        ],
+        "setup": [
+          {
+            "toolId": "draft-analysis",
+            "acceptanceId": "pasted"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "使用服务端Plus测试权益；记录正文只在本机序列化，对用户原文做HTML转义，无脚本；不创建公开网址。"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Analyze pasted or TXT English drafts on-device with desklib/ai-text-detector-v1.01, returning original-text passage locations, model confidence, coverage and review guidance, not an official Turnitin score.","Compare two English draft versions on-device, returning text changes and actual detector signals for both versions with original-text passage locations.","Analyze a batch of English drafts sequentially on-device, returning a separate passage-level assessment and coverage status for each draft.","Generate an authorized downloadable HTML review record from completed draft assessments, including passage locations, engine version, processing scope and independent-service disclosures."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "74971b67a79fe2cee730aba78fe2e31c1a82b75ad3936fda5787fddadced93fb",
+  "assetPlan": [
+  {
+    "path": "/images/workflow-planning.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A writer organizing several working drafts.",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "primary-cta",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/returning-writer.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "A person opening a personal laptop during a train journey.",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/login/",
+    "sectionId": "account-identity",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/account-planning.png",
+    "subject": "",
+    "purpose": "",
+    "alt": "Hands closing a folder of working drafts.",
+    "source": "ai-image-generated",
+    "sourcePage": null,
+    "license": "ai-image-generated",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/account/",
+    "sectionId": "renewal-management",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": ""
+  },
+  {
+    "path": "/images/entities/batch-documents.svg",
+    "subject": "Documents per batch",
+    "purpose": "",
+    "alt": "Documents per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "batch-documents",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/comparison-versions.svg",
+    "subject": "Versions per comparison",
+    "purpose": "",
+    "alt": "Versions per comparison",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "comparison-versions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/monthly-operations.svg",
+    "subject": "Workflow operations per month",
+    "purpose": "",
+    "alt": "Workflow operations per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "monthly-operations",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/monthly-records.svg",
+    "subject": "HTML review records per month",
+    "purpose": "",
+    "alt": "HTML review records per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "monthly-records",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#65c8cf;--surface:#ffffff;--text:#102d32;--accent:#163f45;--secondary:#c9eef0;--font:'Public Sans',Arial,sans-serif;--heading-font:'Public Sans',Arial,sans-serif;--accent-ink:#ffffff;--control-edge:#42777d;--muted:#355b60;--space-related:12px;--space-group:24px;--space-section:72px;--container:1200px;--radius:12px;--small:15px;--body:18px;--h3:24px;--h2:32px;--display:56px}*{box-sizing:border-box}html{background:var(--background);color:var(--text);font-family:var(--font);scroll-behavior:smooth}body{margin:0;font-size:var(--body);line-height:1.6}button,input,select,textarea{font:inherit}img{max-width:100%;height:auto;display:block}a{color:inherit;text-underline-offset:4px}a:hover{color:#000000;text-decoration-thickness:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:4px}.container,header,main,footer{max-width:var(--container);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}header{display:flex;align-items:center;gap:24px;padding-block:20px}header nav{display:flex;gap:24px;align-items:center}header .account-link{margin-left:auto}h1,h2,h3,.lead{text-wrap:balance;line-height:1.12;font-weight:700}h1{font-size:var(--display);letter-spacing:-.035em;margin:24px 0 12px}h2{font-size:var(--h2);margin:0 0 16px}h3{font-size:var(--h3);margin:0 0 12px}p,li,figcaption{text-wrap:pretty}p{margin:0 0 16px}.reading{max-width:72ch;margin-inline:auto}.lead{max-width:880px;font-size:18px;line-height:1.5;font-weight:400}.tool{background:var(--surface);border-radius:var(--radius);padding:24px;margin-block:24px 48px}.tool textarea{width:100%;min-height:180px;resize:vertical;padding:16px;background:var(--surface);color:var(--text);border:2px solid var(--control-edge);border-radius:6px}.tool textarea:hover,input:hover,select:hover{border-color:var(--text)}button,.button{min-height:48px;min-width:180px;border:2px solid var(--accent);border-radius:6px;padding:10px 20px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-weight:700;transition:background-color 150ms,transform 150ms}button:hover,.button:hover{background:#0c2c31;color:#ffffff}button:active,.button:active{background:#061c20;transform:translateY(2px)}button:disabled,button[aria-disabled=true]{background:#c9dfe1;border-color:#52767a;color:#355b60;cursor:not-allowed}.secondary{background:var(--surface);color:var(--text);min-width:0}.secondary:hover{background:#c9eef0;color:var(--text)}.secondary:active{background:#9edce1}.quiet{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline}.upload{border:2px dashed var(--control-edge);padding:16px;border-radius:6px}.upload.drag-over{background:var(--secondary);border-color:var(--text);outline:3px solid var(--text)}input,select{min-height:48px;width:100%;border:2px solid var(--control-edge);border-radius:6px;background:#ffffff;color:var(--text);padding:10px 12px}select{appearance:none}input[type=checkbox],input[type=radio]{width:24px;min-height:24px;accent-color:var(--accent)}input:disabled,select:disabled,textarea:disabled{background:#d7e7e8;color:#355b60}.result{background:var(--secondary);padding:24px;border-radius:8px;animation:arrive 180ms ease-out}.result mark{background:#72d1d8;color:#102d32;padding:2px 0}.range-link{font-weight:700;text-decoration:underline}.range-link:before{content:'[';font-size:24px}.range-link:after{content:']';font-size:24px}.work-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px}.work-grid>*{min-width:0}.fine,figcaption{font-size:var(--small);line-height:1.5}.section{margin-block:var(--space-section)}.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.plan{padding:24px;border-radius:12px;background:var(--surface)}.plan.recommended{background:var(--secondary)}.price{font-size:48px;font-weight:700;line-height:1.1}table{border-collapse:collapse;width:100%;background:#ffffff}th,td{text-align:left;padding:16px;border-bottom:2px solid #a0c2c6}th{background:var(--secondary)}progress{width:100%;height:12px;accent-color:var(--accent)}footer{padding-block:48px}figure{margin:0}figure img{border-radius:8px}summary{cursor:pointer;min-height:48px;padding-block:12px}summary:hover{background:var(--secondary)}@keyframes arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}@media(max-width:899px){:root{--display:36px;--space-section:48px}header{gap:12px;padding-block:14px}header nav{gap:12px}header .brand-name{font-size:15px}.work-grid,.plans{grid-template-columns:1fr}.tool{padding:16px;margin-block:20px 32px}.tool textarea{min-height:120px}h1{margin-top:16px}.result{padding:16px}.reading{max-width:100%}.price{font-size:40px}}@media(max-width:480px){header nav .secondary-nav{display:none}header .brand-name{max-width:140px;line-height:1.15}button,.button{min-width:0}h2{font-size:28px}.tool .primary{width:100%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "draft-analysis",
+    "draft-compare",
+    "draft-batch",
+    "review-record"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap"],
+  "ogImage": "/images/account-planning.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Draft workflows",
+    "links": [
+      {
+        "label": "Draft check",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Payment status",
+        "href": "/checkout/return/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Policies",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refunds/"
+      }
+    ]
+  }
+],
+  "footerNote": "Independent draft precheck. Not affiliated with Turnitin. Findings support human review, not proof of authorship or misconduct."
+}

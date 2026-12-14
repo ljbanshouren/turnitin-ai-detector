@@ -1,0 +1,16 @@
+{
+  "name": "Turnitin AI Detector",
+  "short_name": "Turnitin AI Detector",
+  "description": "Review English drafts on your device with passage-level signals and clear limits. Independent draft precheck, not affiliated with Turnitin.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#65c8cf",
+  "theme_color": "#65c8cf",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "title": "Turnitin AI Detector Terms of Use",
+  "description": "Terms for using Turnitin AI Detector, including authorized draft review, assessment limits, independent status and paid account responsibilities.",
+  "h1": "Terms of use",
+  "heroText": "These terms apply when you use Turnitin AI Detector to review writing or manage a paid workflow. Use the service only for material you are authorized to process.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "authorized-use",
+      "title": "Use writing responsibly",
+      "body": "You retain responsibility for the drafts you analyze and the records you share. Do not submit confidential material without the necessary permission.",
+      "items": [
+        {
+          "title": "Permitted review",
+          "body": "Use assessments to support your own review of writing. Do not use the service to misrepresent authorship, evade academic requirements or fabricate an official institutional report."
+        },
+        {
+          "title": "Account responsibility",
+          "body": "Protect your account and do not attempt to bypass payment checks, disrupt the service or access another person's information. Follow the rules that apply to your submission or publication."
+        }
+      ]
+    },
+    {
+      "id": "assessment-limits",
+      "title": "Signals require human review",
+      "body": "Detector confidence is a model signal, not a finding of misconduct. False positives can flag human writing, and an assessment should not be the sole basis for an adverse decision.",
+      "items": [
+        {
+          "title": "Scope of a result",
+          "body": "Consider the coverage shown with the result; unprocessed text has not been assessed. Review the original passages and the writer's explanation before drawing a conclusion."
+        },
+        {
+          "title": "No outcome guarantee",
+          "body": "The service does not guarantee an institutional result, acceptance of a submission or agreement with another detector. Your institution decides how its own policies apply."
+        }
+      ]
+    },
+    {
+      "id": "independent-status",
+      "title": "Independent service",
+      "body": "This site is not affiliated with, sponsored by or endorsed by Turnitin. The Turnitin name identifies the topic of this independent service; its trademark belongs to its respective owner.",
+      "items": [
+        {
+          "title": "Service background",
+          "body": "Read [about this service](/about/) for the operator and method. [The privacy policy](/privacy/) explains how draft content differs from account and support information."
+        }
+      ]
+    },
+    {
+      "id": "paid-use",
+      "title": "Paid access and disputes",
+      "body": "Paid access follows the plan and billing period you choose at checkout. [Pricing](/pricing/) states plan limits; [refunds and cancellation](/refunds/) explains how to stop renewal or request review of a charge.",
+      "items": [
+        {
+          "title": "Consumer rights",
+          "body": "Nothing in these terms removes rights that applicable consumer law does not allow to be waived. Use [the contact form](/contact/) to report a service or billing dispute."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#page",
+        "url": "https://site.example/terms/",
+        "name": "Terms of use"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms",
+            "item": "https://site.example/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

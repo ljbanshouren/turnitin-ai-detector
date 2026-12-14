@@ -1,0 +1,72 @@
+{
+  "title": "Turnitin AI Detector Refunds and Cancellation",
+  "description": "How to cancel a Turnitin AI Detector renewal, request review of a charge and provide the information needed for a refund request.",
+  "h1": "Refunds and cancellation",
+  "heroText": "Cancelling a Turnitin AI Detector subscription stops a future renewal; requesting a refund asks for a past charge to be reviewed. These are separate actions.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cancel-renewal",
+      "title": "Cancel your renewal",
+      "body": "Manage your subscription from [your account](/account/) before its next renewal. Cancellation does not itself refund an existing payment.",
+      "items": [
+        {
+          "title": "Remaining paid access",
+          "body": "Your paid access continues until the end of the current paid billing period. Check the account's subscription status after cancellation to confirm that renewal has stopped."
+        },
+        {
+          "title": "Trouble cancelling",
+          "body": "If account access fails, write through [the contact form](/contact/) with the account address and payment reference, explaining that you want to stop renewal."
+        }
+      ]
+    },
+    {
+      "id": "request-refund",
+      "title": "Request a charge review",
+      "body": "Send a refund request through the contact form with your receipt reference, payment date, account address and reason. Describe any duplicate charge or failure to receive paid access.",
+      "items": [
+        {
+          "title": "Review, not a guarantee",
+          "body": "A refund is not automatic or guaranteed by cancellation or by disagreement with a detector result. Requests are considered against the transaction details, the reported issue and applicable consumer rights."
+        },
+        {
+          "title": "Protect payment details",
+          "body": "Do not include a card number or security code. Keep your receipt and any relevant error message so the payment can be located without exposing sensitive information."
+        }
+      ]
+    },
+    {
+      "id": "before-purchasing",
+      "title": "Before you purchase",
+      "body": "Compare allowances on [the pricing page](/pricing/) and read [the terms of use](/terms/) before paying. Any mandatory refund rights under applicable law remain unaffected."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refunds/#page",
+        "url": "https://site.example/refunds/",
+        "name": "Refunds and cancellation"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Refunds",
+            "item": "https://site.example/refunds/"
+          }
+        ]
+      }
+    ]
+  }
+}

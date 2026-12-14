@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-03T21:33:30.788Z",
+  "assets": {
+    "/images/account-planning.png": {
+      "path": "/images/account-planning.png",
+      "width": 1536,
+      "height": 1024,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person in a cream sweater closes a gray folder filled with papers on a wooden desk, with plants, pencils, books, and a mug nearby.",
+      "subjectTags": [
+        "hands",
+        "folder",
+        "papers",
+        "desk",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T21:33:30.788Z",
+      "sourceEtag": "77296efcdc24e4e3e4f9d8fcf80ff9ef"
+    },
+    "/images/returning-writer.png": {
+      "path": "/images/returning-writer.png",
+      "width": 1536,
+      "height": 1024,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person opens a silver laptop at a train table beside a window. A notebook, pen, takeaway cup, and backpack are nearby, with countryside visible outside.",
+      "subjectTags": [
+        "person",
+        "laptop",
+        "train",
+        "travel",
+        "notebook",
+        "coffee"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 94,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T21:33:30.788Z",
+      "sourceEtag": "49c3b197019d6359f8800b6f72921bbe"
+    },
+    "/images/workflow-planning.png": {
+      "path": "/images/workflow-planning.png",
+      "width": 1536,
+      "height": 1024,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A person sorts papers in upright colored folders at a shared office desk, with a laptop, notebook, water bottle, plants, and coworkers nearby.",
+      "subjectTags": [
+        "folders",
+        "papers",
+        "organization",
+        "desk",
+        "office",
+        "person"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 89,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-03T21:02:28.551Z",
+      "sourceEtag": "393766bd6404547b27475c2cb2accb2b"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-03T21:33:30.788Z"
+  }
+}

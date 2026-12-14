@@ -1,0 +1,207 @@
+{
+  "title": "Turnitin AI Detector — Free Independent Draft Precheck",
+  "description": "Turnitin AI Detector offers free independent detection for English drafts. Review passage locations and coverage on your device, not an official Turnitin score.",
+  "h1": "Turnitin AI Detector",
+  "heroText": "Review the passages that need a closer look before you submit. Turnitin AI Detector provides independent detection for English drafts, returning original-text locations, model confidence and coverage so you can decide what to examine next.",
+  "ctas": [
+    {
+      "label": "Review my draft",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See workflow plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Check your draft free",
+      "body": "Paste English text or provide a TXT draft of up to 20,000 words, one document at a time. Free review needs no account; your draft is analyzed on your device, without uploading its text.",
+      "items": [
+        {
+          "title": "Independent draft precheck",
+          "body": "Independent draft precheck. Not affiliated with Turnitin. The result is an independent assessment, not an official Turnitin score, school submission receipt or institutional report."
+        },
+        {
+          "title": "Ready to review",
+          "body": "Use writing you own or have permission to process. Remove identifying details that are unnecessary for checking the prose, especially when the draft describes someone else's circumstances."
+        },
+        {
+          "title": "While analysis runs",
+          "body": "The detector must first load on your device. Wait for the assessment to finish before interpreting its findings; loading or processing is not a result."
+        },
+        {
+          "title": "If processing stops",
+          "body": "An incomplete assessment leaves part of the draft unchecked. Keep the original text, read the coverage status and retry rather than treating missing findings as evidence about those passages."
+        },
+        {
+          "title": "When results arrive",
+          "body": "Findings remain available to copy. Read the review guidance alongside them, and keep enough surrounding text to understand why a passage deserves attention."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "From text to passages",
+      "body": "The detector classifies patterns in writing rather than observing who wrote it. Its English-text purpose is described in the [detector's published documentation](https://github.com/desklib/ai-text-detector).",
+      "steps": [
+        {
+          "title": "Preserve the source",
+          "body": "Paragraph analysis is mapped back to locations in your original draft. Use that connection to inspect the passage in context instead of searching for a rewritten excerpt or guessing which sentence a finding concerns."
+        },
+        {
+          "title": "Check the model version",
+          "body": "The engine is desklib/ai-text-detector-v1.01. Results identify the deployed and quantized versions as well, because a model's name alone does not describe every processing detail behind an assessment."
+        },
+        {
+          "title": "Read the processing scope",
+          "body": "Coverage tells you which text was assessed and which text was not. For a long draft, inspect this before making a document-wide judgment; a finding about one portion cannot describe an omitted portion."
+        },
+        {
+          "title": "Interpret confidence carefully",
+          "body": "Model confidence expresses the detector's classification signal. It is not a measured probability that the writer cheated, and it does not establish how much assistance the writer received."
+        }
+      ]
+    },
+    {
+      "id": "example",
+      "title": "Reading a finding",
+      "body": "Consider an essay whose introduction is flagged while its discussion is not. This is an interpretation example, not a measured result from a sample essay.",
+      "steps": [
+        {
+          "title": "Locate the introduction",
+          "body": "Read the highlighted passage with the paragraph before and after it. A conventional opening may serve a legitimate purpose; decide whether it actually communicates your argument clearly."
+        },
+        {
+          "title": "Check the substance",
+          "body": "Trace factual statements to your notes and sources. If a citation does not support the claim, correct that mismatch for the reader rather than replacing words merely to change a detection signal."
+        },
+        {
+          "title": "Record your reasoning",
+          "body": "Keep an explanation of any substantive revision with the working draft. A clearer argument and a supported citation are reasons for an edit; a lower detector reading alone is not."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What findings cannot establish",
+      "body": "False positives can mark human writing as AI-generated; false negatives can miss AI writing. Neither a flagged passage nor an unflagged one settles authorship.",
+      "items": [
+        {
+          "title": "Human review matters",
+          "body": "An instructor's decision should consider the assignment, the writing process and relevant evidence. Do not use this assessment alone to accuse a writer or impose an academic penalty."
+        },
+        {
+          "title": "No pass prediction",
+          "body": "A result here cannot predict a school's detection outcome. Different detectors and assessment procedures may produce different findings on the same submission."
+        },
+        {
+          "title": "Language and context",
+          "body": "This service is for English prose. A bibliography, formula, isolated phrase or fragment does not provide the same context as a developed paragraph; avoid drawing broad conclusions from such material."
+        },
+        {
+          "title": "No originality verdict",
+          "body": "Detection is not plagiarism checking. This tool does not search publications for matching passages, verify quotations or decide whether an idea needs attribution."
+        }
+      ]
+    },
+    {
+      "id": "workflow",
+      "title": "Follow a draft forward",
+      "body": "Paid plans add version comparison, sequential batch review and downloadable HTML review records. Choose a workflow when the next task is keeping related assessments together, not seeking a more authoritative result.",
+      "items": [
+        {
+          "title": "Compare revisions",
+          "body": "Review text changes alongside actual detector signals for both versions, each tied to its own passage locations. This separates what you changed from what the detector reported about it."
+        },
+        {
+          "title": "Review a group",
+          "body": "Each draft in a batch receives its own assessment and coverage status. One completed document does not imply that every other document in the group finished successfully."
+        },
+        {
+          "title": "Take a review record",
+          "body": "An authorized record includes passage locations, engine version, processing scope and the independent-service disclosure. Share it only with someone you intend to receive the draft information it contains."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions before submission",
+      "body": "These answers address how this service fits into an academic writing process."
+    },
+    {
+      "id": "closing",
+      "title": "Review your draft now",
+      "body": "Bring your draft back to the passages that need your attention."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where should I go for institutional access?",
+      "answer": "Use your institution's approved route. [Turnitin's official product information](https://www.turnitin.com/solutions/topics/ai-writing/ai-detector/) describes its educator-facing service, as read on December 3, 2026. If your course requires an official submission or report, ask your instructor or institutional support which service applies."
+    },
+    {
+      "question": "Can I check whether my use of AI is allowed?",
+      "answer": "Your course or publisher's policy determines what assistance is allowed. Read that policy and ask about ambiguous uses before submitting. A detector cannot decide whether brainstorming, translation, editing or another use complies with a particular assignment."
+    },
+    {
+      "question": "Should I keep notes and earlier drafts?",
+      "answer": "Yes, keep the materials that genuinely document your process: research notes, source references and earlier drafts. They can help you explain how an argument developed. Do not manufacture a writing history to match a detector result."
+    },
+    {
+      "question": "Does paying improve detection accuracy?",
+      "answer": "No. Every plan uses the same detector. Payment buys workflow features, not a promised accuracy improvement, faster analysis or a guarantee about what another system will report."
+    },
+    {
+      "question": "Can I request a feature or report a misplaced passage?",
+      "answer": "Use the [support form](/contact/) and describe what happened. For a passage-location problem, include the relevant excerpt you are comfortable sharing, the reported location and where you expected it to point. Do not send an entire confidential assignment unnecessarily."
+    },
+    {
+      "question": "Where can I read about the service and data handling?",
+      "answer": "Read [about this independent service](/about/) for its purpose and operator, or the [privacy policy](/privacy/) for data handling beyond the draft itself. Those details are separate from interpreting a detector finding."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#application",
+        "name": "Turnitin AI Detector",
+        "url": "https://site.example/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Browser",
+        "description": "Independent English draft review with original-text passage locations, model confidence and processing coverage.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I check whether my use of AI is allowed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your course or publisher's policy determines what assistance is allowed. Read that policy and ask about ambiguous uses before submitting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does paying improve detection accuracy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every plan uses the same detector. Payment buys workflow features, not a promised accuracy improvement, faster analysis or a guarantee about what another system will report."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

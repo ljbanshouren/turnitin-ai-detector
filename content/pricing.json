@@ -1,0 +1,203 @@
+{
+  "title": "Independent AI detector pricing",
+  "description": "Compare independent AI detector pricing for individual draft workflows. Choose Free, Plus or Pro, with monthly and annual subscriptions.",
+  "h1": "Pricing for draft workflows",
+  "heroText": "Independent AI detector pricing for occasional draft checks, regular revisions or several writing projects. Start with [a draft review](/), then pay only if you need a more organized workflow.",
+  "ctas": [
+    {
+      "label": "Get Plus monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "plus",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Plus yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "plus-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Choose your plan",
+      "body": "Monthly billing is shown first; annual subscriptions offer the same monthly entitlements with a yearly payment.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. For occasional single-draft checks. Review passages and copy findings without signing in."
+        },
+        {
+          "title": "Plus",
+          "body": "Recommended. $14.99/month, billed monthly. For regular revisions. See what changed between drafts and take a clear review record with you."
+        },
+        {
+          "title": "Plus",
+          "body": "$12.50/month, billed $150 yearly. Save 16.61% against monthly billing. For writers planning ongoing revisions across the year."
+        },
+        {
+          "title": "Pro",
+          "body": "$37/month, billed monthly. For several active projects. Keep more drafts moving with fewer repeated setup steps."
+        },
+        {
+          "title": "Pro",
+          "body": "$30.83/month, billed $370 yearly. Save 16.67% against monthly billing. For writers maintaining a heavier workflow throughout the year."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare workflow allowances",
+      "body": "Plus suits the first comparison, batch or record export; Pro is the next step when its monthly allowances are no longer enough.",
+      "items": [
+        {
+          "title": "Shared processing",
+          "body": "Every plan processes English drafts on your device with the same detector and a 20,000-word limit per document. Processing and draft history stay on this device; paid plans do not promise greater accuracy or speed."
+        }
+      ],
+      "table": {
+        "caption": "Monthly and annual plans share the allowances shown below.",
+        "columns": [
+          "Feature or limit",
+          "Free",
+          "Plus",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Documents per batch",
+              "1",
+              "5",
+              "20"
+            ],
+            "recordKey": "batch-documents",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Versions per comparison",
+              "Not included",
+              "2",
+              "2"
+            ],
+            "recordKey": "comparison-versions",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "Workflow operations per month",
+              "Not included",
+              "100",
+              "400"
+            ],
+            "recordKey": "monthly-operations",
+            "observedAt": "2026-12-03"
+          },
+          {
+            "cells": [
+              "HTML review records per month",
+              "Not included",
+              "30",
+              "120"
+            ],
+            "recordKey": "monthly-records",
+            "observedAt": "2026-12-03"
+          }
+        ],
+        "lastCheckedAt": "2026-12-03"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Subscriptions renew automatically at the chosen billing period. Any applicable tax is shown before payment."
+    },
+    {
+      "id": "primary-cta",
+      "title": "Secure checkout",
+      "body": "Cancel anytime. Read the [subscription terms](/terms/) before buying."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How are workflow operations counted?",
+      "answer": "A batch uses one operation per document. A comparison uses one per version, so a completed comparison uses two operations. Exporting a review record uses one record allowance. Failed work returns its reserved allowance."
+    },
+    {
+      "question": "When do allowances reset?",
+      "answer": "Workflow and record allowances reset monthly, including on annual subscriptions. Unused allowances do not roll over. Your account shows the next reset date. Reaching an allowance does not remove ordinary free single-draft review."
+    },
+    {
+      "question": "What happens when I cancel?",
+      "answer": "Cancel from your account to stop the next renewal. Paid access continues until the end of the period already paid for. Cancellation does not itself request a refund."
+    },
+    {
+      "question": "How do I request a refund or resolve a billing issue?",
+      "answer": "Use the [contact form](/contact/) with the purchase date, plan and issue; never include card details. Requests are reviewed under the [refund policy](/refunds/) and applicable law. A particular detector outcome is not a guaranteed basis for a refund."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://site.example/pricing/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When do allowances reset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Workflow and record allowances reset monthly, including on annual subscriptions. Unused allowances do not roll over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel from your account to stop the next renewal. Paid access continues until the end of the period already paid for. Cancellation does not itself request a refund."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

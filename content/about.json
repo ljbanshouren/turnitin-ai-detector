@@ -1,0 +1,78 @@
+{
+  "title": "About Turnitin AI Detector — Independent Service",
+  "description": "About Turnitin AI Detector: who runs this independent draft review service, how assessments are made, and what they cannot establish.",
+  "h1": "About this service",
+  "heroText": "Turnitin AI Detector is an independent draft precheck for writers reviewing English drafts before sharing or submitting their work.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "method",
+      "title": "How assessments are made",
+      "body": "The tool reads pasted text or TXT files and analyzes them on your device. It returns passage locations in the original text, model confidence, coverage and review guidance.",
+      "items": [
+        {
+          "title": "Device requirements",
+          "body": "Your browser must be able to load and run the detector; if it cannot complete an assessment, an incomplete result is not evidence about the writing."
+        },
+        {
+          "title": "Version review",
+          "body": "A comparison checks both draft versions and shows their text changes alongside their detector signals. Keep your draft history to explain how the writing developed."
+        },
+        {
+          "title": "Separate assessments",
+          "body": "Batch review processes drafts sequentially, with a separate assessment and coverage status for each. An authorized HTML review record can be downloaded from completed assessments."
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "What this leaves out",
+      "body": "This service does not supply an official Turnitin score, institutional access or a plagiarism verdict. It does not rewrite text to disguise its origin.",
+      "items": [
+        {
+          "title": "Interpretation matters",
+          "body": "False negatives mean AI-written material may go unflagged; a low signal is not proof of human authorship. A person should consider the writing process and relevant submission rules."
+        }
+      ]
+    },
+    {
+      "id": "operator",
+      "title": "Who runs the site",
+      "body": "This is an independent site run by its owner. It is not affiliated with, sponsored by or endorsed by Turnitin; Turnitin is a trademark of its respective owner.",
+      "items": [
+        {
+          "title": "Where to go next",
+          "body": "Use [the independent draft precheck](/) for a review, read [the privacy policy](/privacy/) for text privacy, or write to the owner through [the contact form](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AboutPage",
+        "@id": "https://site.example/about/#page",
+        "url": "https://site.example/about/",
+        "name": "About this service"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "About",
+            "item": "https://site.example/about/"
+          }
+        ]
+      }
+    ]
+  }
+}

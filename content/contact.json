@@ -1,0 +1,71 @@
+{
+  "title": "Turnitin AI Detector Support",
+  "description": "Contact Turnitin AI Detector about a draft assessment, billing, a missing feature or a privacy request. Include the details needed to investigate.",
+  "h1": "Contact support",
+  "heroText": "Write through the form on this page for help with Turnitin AI Detector. Include a reply address and the details below so the owner can investigate your message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Choose the information relevant to your request. Do not send passwords, card details or sensitive student records.",
+      "items": [
+        {
+          "title": "Unexpected assessment",
+          "body": "Describe the input and the result you expected, your browser and any error message. Share only a short excerpt you are authorized to disclose, rather than a confidential draft."
+        },
+        {
+          "title": "Billing or plan",
+          "body": "Include the account address, plan name, payment date and receipt reference. For a refund request, check [refunds and cancellation](/refunds/) before describing the charge."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Identify the account or message concerned and the action you want. See [the privacy policy](/privacy/) for the distinction between draft content and service records."
+        },
+        {
+          "title": "Missing feature",
+          "body": "Explain the task you could not finish and the outcome you needed. Mention whether it concerned a single draft, version comparison, batch review or a review record."
+        }
+      ]
+    },
+    {
+      "id": "support-boundaries",
+      "title": "What support can resolve",
+      "body": "The owner reviews messages received through this form; no fixed response time is promised. We cannot access a school's submissions, change an institutional decision or provide official Turnitin account support.",
+      "items": [
+        {
+          "title": "Academic questions",
+          "body": "Ask your instructor or institution about its rules and appeal process. [About this service](/about/) explains the scope of this independent tool."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#page",
+        "url": "https://site.example/contact/",
+        "name": "Contact support"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Contact",
+            "item": "https://site.example/contact/"
+          }
+        ]
+      }
+    ]
+  }
+}

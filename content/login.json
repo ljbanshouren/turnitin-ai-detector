@@ -1,0 +1,66 @@
+{
+  "title": "Turnitin AI Detector — Sign In",
+  "description": "Sign in to Turnitin AI Detector to manage paid workflow access, subscription status and billing.",
+  "h1": "Sign in",
+  "heroText": "Sign in to Turnitin AI Detector to connect your paid workflow access to your account. You do not need to sign in to try the free draft precheck.",
+  "ctas": [
+    {
+      "label": "Continue with Google",
+      "href": "/login/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "account-identity",
+      "title": "Use your purchase account",
+      "body": "Continue with the Google account associated with your purchase so the service can find the right subscription. Signing in does not start a purchase or charge you.",
+      "items": [
+        {
+          "title": "Account information",
+          "body": "Read [the privacy policy](/privacy/) for how sign-in information is handled. You can return to [the independent draft precheck](/) without buying a plan."
+        }
+      ]
+    },
+    {
+      "id": "sign-in-help",
+      "title": "If sign-in fails",
+      "body": "If you cancel Google sign-in or it does not finish, no signed-in session has been established. Try again, or use [the contact form](/contact/) if the problem persists.",
+      "items": [
+        {
+          "title": "What support needs",
+          "body": "Include the browser, the error shown and whether the failure happened before or after returning from Google. Never share a password or a sign-in verification code."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/login/#page",
+        "url": "https://site.example/login/",
+        "name": "Sign in"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Sign in",
+            "item": "https://site.example/login/"
+          }
+        ]
+      }
+    ]
+  }
+}

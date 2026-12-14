@@ -1,0 +1,13 @@
+{
+  "available": [
+    "/images/account-planning.png",
+    "/images/returning-writer.png",
+    "/images/vision-manifest.json",
+    "/images/workflow-planning.png",
+    "/images/entities/batch-documents.svg",
+    "/images/entities/comparison-versions.svg",
+    "/images/entities/monthly-operations.svg",
+    "/images/entities/monthly-records.svg"
+  ],
+  "missing": []
+}

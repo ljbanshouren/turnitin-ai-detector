@@ -1,0 +1,68 @@
+{
+  "title": "Turnitin AI Detector — Your Account",
+  "description": "Manage your Turnitin AI Detector plan, remaining workflow allowance, subscription renewal and billing status.",
+  "h1": "Your account",
+  "heroText": "Your Turnitin AI Detector account brings together your paid plan, workflow allowance and subscription status. Personal details are available only after you sign in.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "entitlement-status",
+      "title": "Check your paid access",
+      "body": "Use the account's current entitlement information to see your plan and remaining workflow operations. [Pricing](/pricing/) explains the allowances for each plan.",
+      "items": [
+        {
+          "title": "While information loads",
+          "body": "Wait for account information to finish loading before interpreting an empty value. A missing balance during loading does not mean you have used your allowance."
+        },
+        {
+          "title": "If access looks wrong",
+          "body": "Confirm you are using the account associated with the purchase. If payment completed but access is missing, report the receipt reference and the status shown through [the contact form](/contact/)."
+        }
+      ]
+    },
+    {
+      "id": "renewal-management",
+      "title": "Manage your subscription",
+      "body": "Review the subscription's billing period and renewal status before making changes. Use cancellation to stop the next renewal; [refunds and cancellation](/refunds/) explains what happens to the current paid period.",
+      "items": [
+        {
+          "title": "Keep your receipt",
+          "body": "A purchase receipt helps identify a transaction if billing details do not match what you expected. Do not treat a failed or unfinished payment as an active subscription."
+        }
+      ]
+    },
+    {
+      "id": "account-unavailable",
+      "title": "If account details fail",
+      "body": "If the account cannot be loaded, its status has not been confirmed. Retry after restoring your connection rather than purchasing again to resolve the error."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/account/#page",
+        "url": "https://site.example/account/",
+        "name": "Your account"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Turnitin AI Detector",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Account",
+            "item": "https://site.example/account/"
+          }
+        ]
+      }
+    ]
+  }
+}
