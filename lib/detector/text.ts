@@ -3,16 +3,25 @@ export function countWords(text: string): number {
 }
 export interface Passage { text: string; start: number; end: number; words: number }
 export function splitPassages(text: string, target = 100): Passage[] {
-  const words = [...text.matchAll(/\S+\s*/gu)];
-  if (!words.length) return [];
+  if (!Number.isInteger(target) || target < 1) throw new RangeError('Invalid passage size');
   const result: Passage[] = [];
-  let start = 0;
-  for (let i = target; i < words.length; i += target) {
-    const end = words[i].index!;
-    result.push({ text: text.slice(start, end), start, end, words: countWords(text.slice(start, end)) });
-    start = end;
+  // Blank lines are paragraph boundaries, including TXT files with CRLF.
+  // Keep source offsets exact and subdivide only within a paragraph so a
+  // short draft never loses its paragraph-level review locations.
+  const paragraphs = /\S[\s\S]*?(?=(?:\r?\n)[\t ]*(?:\r?\n)|$)/gu;
+  for (const paragraph of text.matchAll(paragraphs)) {
+    const words = [...paragraph[0].matchAll(/\S+\s*/gu)];
+    let start = paragraph.index;
+    for (let i = target; i < words.length; i += target) {
+      const end = paragraph.index + words[i].index!;
+      const passage = text.slice(start, end);
+      result.push({ text: passage, start, end, words: countWords(passage) });
+      start = end;
+    }
+    const end = paragraph.index + paragraph[0].length;
+    const passage = text.slice(start, end);
+    if (countWords(passage)) result.push({ text: passage, start, end, words: countWords(passage) });
   }
-  result.push({ text: text.slice(start), start, end: text.length, words: countWords(text.slice(start)) });
   return result;
 }
 export interface Assessment extends Passage { signal: number }
