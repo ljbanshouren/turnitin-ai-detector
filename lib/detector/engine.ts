@@ -11,20 +11,40 @@ async function checkedAsset(file: typeof manifest.files[number], update: (n:numb
  const bytes=new Uint8Array(file.bytes);let size=0;
  if(stored){bytes.set(new Uint8Array(await stored.arrayBuffer()));size=file.bytes;update(size);}
  else {
-  const step=4*1024*1024;let stalls=0;
-  while(size<file.bytes){
-   const start=size,end=Math.min(size+step,file.bytes)-1;
-   // Resume interrupted bodies from the last received byte, with a distinct
-   // cache key per range. The full SHA-256 below remains the integrity gate.
-   try {
-    const response=await fetch(`${url}?segment=${start}-${end}`,{cache:'no-store',headers:{Range:`bytes=${start}-${end}`}});
-    if(response.status!==206||!response.body||!response.headers.get('content-range')?.startsWith(`bytes ${start}-`))throw Error('model_download_failed');
-    const reader=response.body.getReader();
-    try {for(;;){const {done,value}=await reader.read();if(done)break;if(size+value.length>end+1)throw Error('model_range_overflow');bytes.set(value,size);size+=value.length;update(size);}}
-    finally {reader.releaseLock();}
-   } catch { /* Retry a truncated or interrupted range without discarding it. */ }
-   if(size===start){if(++stalls>=4)throw Error('model_download_failed');await new Promise(resolve=>setTimeout(resolve,stalls*500));}else stalls=0;
+  // A few bounded parallel ranges avoid paying network latency sequentially
+  // for every 4 MB of the model. Keep disjoint offsets and verify the whole
+  // assembled file below before either caching it or running inference.
+  const step=4*1024*1024;let next=0;
+  const abort=new AbortController();
+  async function download(){
+   while(next<file.bytes){
+    let position=next;const end=Math.min(next+step,file.bytes)-1;next=end+1;
+    let failures=0;
+    while(position<=end){
+     const start=position;
+     try {
+      const signal=AbortSignal.any([abort.signal,AbortSignal.timeout(25000)]);
+      let response=await fetch(`${url}?segment=${start}-${end}`,{cache:'no-store',signal,headers:{Range:`bytes=${start}-${end}`}});
+      if(response.status===404){
+       // Static exports distribute the same pinned model as small build assets.
+       const part=Math.floor(start/step), offset=start%step;
+       const chunk=await fetch(`/model-parts/${file.path}.part-${part}`,{signal});
+       if(!chunk.ok)throw Error('model_download_failed');
+       const data=new Uint8Array(await chunk.arrayBuffer());
+       if(data.length!==Math.min(step,file.bytes-part*step))throw Error('model_download_failed');
+       response=new Response(data.slice(offset),{status:206,headers:{'content-range':`bytes ${start}-${end}/${file.bytes}`}});
+      }
+      if(response.status!==206||!response.body||response.headers.get('content-range')!==`bytes ${start}-${end}/${file.bytes}`)throw Error('model_download_failed');
+      const reader=response.body.getReader();
+      try {for(;;){const {done,value}=await reader.read();if(done)break;if(position+value.length>end+1)throw Error('model_range_overflow');bytes.set(value,position);position+=value.length;size+=value.length;update(size);}}
+      finally {reader.releaseLock();}
+     } catch {if(abort.signal.aborted)throw Error('model_download_failed');}
+     if(position===start){if(++failures>=3)throw Error('model_download_failed');}else failures=0;
+    }
+   }
   }
+  try {await Promise.all(Array.from({length:6},()=>download()));}
+  catch(error){abort.abort();throw error;}
  }
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
  if(hash!==file.sha256 || size!==file.bytes)throw Error('model_integrity_failed');

@@ -7,3 +7,5 @@ for(const name of ['ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm']){
  await writeFile(`dist/runtime/${name}`,data);
  console.log(name,data.length,createHash('sha256').update(data).digest('hex'));
 }
+
+await import('./model-assets.mjs');
