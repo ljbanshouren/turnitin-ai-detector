@@ -58,6 +58,7 @@ export type Dataset = { columns: string[]; rows: DatasetRow[]; lastCheckedAt?: s
 export type CapabilityRunContext = {
   params: Record<string, string | number | boolean | string[]>;
   dataset?: Dataset;
+  signal?: AbortSignal;
   onProgress?: (value: import("./detector/engine").Progress) => void;
   onFinding?: (value: import("./detector/engine").Finding) => void;
 };

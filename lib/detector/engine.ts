@@ -7,27 +7,31 @@ let ready: Promise<{session: import('onnxruntime-web/wasm').InferenceSession; to
 async function checkedAsset(file: typeof manifest.files[number], update: (n:number)=>void) {
  const cache = 'caches' in globalThis ? await caches.open(manifest.deployment_version) : null;
  const url = `/models/${file.path}`;
- const stored = await cache?.match(url);
- const bytes=new Uint8Array(file.bytes);let size=0;
- if(stored){bytes.set(new Uint8Array(await stored.arrayBuffer()));size=file.bytes;update(size);}
- else {
-  const step=4*1024*1024;let stalls=0;
-  while(size<file.bytes){
-   const start=size,end=Math.min(size+step,file.bytes)-1;
-   // Resume interrupted bodies from the last received byte, with a distinct
-   // cache key per range. The full SHA-256 below remains the integrity gate.
-   try {
-    const response=await fetch(`${url}?segment=${start}-${end}`,{cache:'no-store',headers:{Range:`bytes=${start}-${end}`}});
-    if(response.status!==206||!response.body||!response.headers.get('content-range')?.startsWith(`bytes ${start}-`))throw Error('model_download_failed');
-    const reader=response.body.getReader();
-    try {for(;;){const {done,value}=await reader.read();if(done)break;if(size+value.length>end+1)throw Error('model_range_overflow');bytes.set(value,size);size+=value.length;update(size);}}
-    finally {reader.releaseLock();}
-   } catch { /* Retry a truncated or interrupted range without discarding it. */ }
-   if(size===start){if(++stalls>=4)throw Error('model_download_failed');await new Promise(resolve=>setTimeout(resolve,stalls*500));}else stalls=0;
-  }
+ let stored = await cache?.match(url);
+ let bytes = stored ? new Uint8Array(await stored.arrayBuffer()) : new Uint8Array(file.bytes);
+ const digest = async () => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ if (stored && (bytes.length !== file.bytes || await digest() !== file.sha256)) {
+  await cache?.delete(url); stored=undefined; bytes=new Uint8Array(file.bytes);
  }
- const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
- if(hash!==file.sha256 || size!==file.bytes)throw Error('model_integrity_failed');
+ if(stored) update(file.bytes);
+ else {
+  const step=8*1024*1024, counts=new Array(Math.ceil(file.bytes/step)).fill(0);let next=0;
+  await Promise.all(Array.from({length:4},async()=>{
+   for(;;){const index=next++;const start=index*step;if(start>=file.bytes)return;const end=Math.min(start+step,file.bytes)-1;
+    for(let attempt=0;;attempt++){
+     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
+     try {
+      const response=await fetch(`${url}?segment=${start}-${end}`,{signal:controller.signal,cache:'no-store',headers:{Range:`bytes=${start}-${end}`}});
+      if(response.status!==206 || response.headers.get('content-range')!==`bytes ${start}-${end}/${file.bytes}`)throw Error('model_range_invalid');
+      const data=new Uint8Array(await response.arrayBuffer());
+      if(data.length!==end-start+1)throw Error('model_range_truncated');
+      bytes.set(data,start);counts[index]=data.length;update(counts.reduce((a,b)=>a+b,0));break;
+     } catch(e){if(attempt>=2)throw e;} finally{clearTimeout(timer);}
+    }
+   }
+  }));
+ }
+ if(await digest()!==file.sha256)throw Error('model_integrity_failed');
  if(!stored && cache){try{await cache.put(url,new Response(bytes,{headers:{'Content-Type':file.content_type}}));}catch{/* Storage can be unavailable without stopping inference. */}}
  return bytes;
 }
@@ -61,5 +65,5 @@ export async function analyze(text:string,progress:(p:Progress)=>void,onFinding?
  const logit=Number(results.logits.data[0]);const confidence=1/(1+Math.exp(-logit));findings.push({...chunk,confidence});onFinding?.(findings[findings.length-1]);
  }
  progress({stage:'complete',fraction:1,completed:chunks.length,total:chunks.length});
- return {text,words:countWords(text),findings,confidence:aggregate(findings.map(f=>({...f,signal:f.confidence}))),engine:manifest.deployment_version,coverage:100};
+ return {text,words:countWords(text),findings,confidence:aggregate(findings.map(f=>({...f,signal:f.confidence}))),engine:manifest.deployment_version,coverage:findings.reduce((n,f)=>n+f.words,0)/countWords(text)*100};
 }

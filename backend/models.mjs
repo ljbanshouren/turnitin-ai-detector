@@ -82,7 +82,17 @@ export async function models(request, env) {
       headers['Content-Range'] = `bytes ${start}-${end}/${file.bytes}`;
       headers['Content-Length'] = String(end - start + 1);
     }
-    // Stream sequentially across the existing multipart objects without buffering the model.
+    // Pass a single R2 range through directly. Do not re-pump its body in JS:
+    // the runtime owns the stream lifetime and backpressure until delivery completes.
+    const firstPart = Math.floor(start / PART_BYTES);
+    if (firstPart === Math.floor(end / PART_BYTES)) {
+      const object = await env.MODELS.get(parts(file)[firstPart].key, {
+        range: { offset: start % PART_BYTES, length: end - start + 1 },
+      });
+      if (!object) return fail('model_asset_missing', 503);
+      return new Response(object.body, { status, headers });
+    }
+    // Stream sequentially across multipart boundaries without buffering the model.
     let position = start;
     let reader;
     const stream = new ReadableStream({

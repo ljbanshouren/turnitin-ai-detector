@@ -6,10 +6,10 @@ export const capabilityContracts: CapabilityContract[] = [];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
   "draft-analysis": async (values, context) => {
-    const {analyze} = await import("./detector/engine");
-    const input = values.draft;
+    const {analyzeOnDevice} = await import("./detector/client");
+    const input = values.txt instanceof File ? values.txt : values.draft;
     const text = typeof input === "string" ? input : input instanceof File ? await input.text() : "";
-    const assessment = await analyze(text, context.onProgress ?? (() => {}), context.onFinding);
+    const assessment = await analyzeOnDevice(text, context.onProgress ?? (() => {}), context.onFinding, context.signal);
     return {status: "success", assessment};
   },
 
