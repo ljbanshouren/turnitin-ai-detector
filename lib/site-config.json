@@ -1328,6 +1328,7 @@
     }
   ],
   "footerNote": "Independent draft precheck. Not affiliated with Turnitin. Findings support human review, not proof of authorship or misconduct.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1336,6 +1337,5 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "vwVQD1ryVxxtgJ6V8I6Q_5e5jSRRPo6Vdh9VnmPaiQQ"
 }
