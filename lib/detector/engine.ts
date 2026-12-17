@@ -19,20 +19,36 @@ async function checkedAsset(file: typeof manifest.files[number], update: (n:numb
   await Promise.all(Array.from({length:4},async()=>{
    for(;;){const index=next++;const start=index*step;if(start>=file.bytes)return;const end=Math.min(start+step,file.bytes)-1;
     for(let attempt=0;;attempt++){
-     const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
+     const controller=new AbortController();let timer=setTimeout(()=>controller.abort(),20000);counts[index]=0;
      try {
-      const response=await fetch(`/model-assets/${file.path}/${start}-${end}.bin`,{signal:controller.signal});
+      const partUrl=`/model-assets/${file.path}/${start}-${end}.bin`;
+      const cached=await cache?.match(partUrl);
+      const response=cached ?? await fetch(partUrl,{signal:controller.signal});
       if(!response.ok)throw Error('model_download_failed');
-      const data=new Uint8Array(await response.arrayBuffer());
-      if(data.length!==end-start+1)throw Error('model_range_truncated');
-      bytes.set(data,start);counts[index]=data.length;update(counts.reduce((a,b)=>a+b,0));break;
+      if(!response.body)throw Error('model_download_failed');
+      const reader=response.body.getReader();let received=0;
+      try {for(;;){const {done,value}=await reader.read();if(done)break;
+       if(received+value.length>end-start+1)throw Error('model_range_overflow');
+       bytes.set(value,start+received);received+=value.length;counts[index]=received;
+       // Renew only on bytes, not a timer heartbeat, including slow WebKit downloads.
+       clearTimeout(timer);timer=setTimeout(()=>controller.abort(),20000);update(counts.reduce((a,b)=>a+b,0));
+      }} finally {reader.releaseLock();}
+      if(received!==end-start+1)throw Error('model_range_truncated');break;
      } catch(e){if(attempt>=2)throw e;} finally{clearTimeout(timer);}
     }
    }
   }));
  }
  if(await digest()!==file.sha256)throw Error('model_integrity_failed');
- if(!stored && cache){try{await cache.put(url,new Response(bytes,{headers:{'Content-Type':file.content_type}}));}catch{/* Storage can be unavailable without stopping inference. */}}
+ // Cache bounded chunks only after verifying the entire asset. Cloning a 477 MB
+ // Response for Cache.put can exhaust WebKit's memory alongside the WASM heap.
+ if(!stored && cache){
+  const step=8*1024*1024;
+  for(let start=0;start<file.bytes;start+=step){
+   const end=Math.min(start+step,file.bytes)-1;
+   try{await cache.put(`/model-assets/${file.path}/${start}-${end}.bin`,new Response(bytes.slice(start,end+1),{headers:{'Content-Type':file.content_type}}));}catch{break;}
+  }
+ }
  return bytes;
 }
 async function load(progress:(p:Progress)=>void){
@@ -55,12 +71,23 @@ async function load(progress:(p:Progress)=>void){
 export async function analyze(text:string,progress:(p:Progress)=>void,onFinding?:(finding:Finding)=>void):Promise<Assessment>{
  if(!countWords(text))throw Error('empty_draft');
  const {session,tokenizer}=await load(progress); const ort=await import('onnxruntime-web/wasm');
+ // Bound attention work by actual tokens, not word counts: PDF identifiers and
+ // URLs can produce many subwords. Split source spans (never truncate tokens),
+ // so offsets, word weighting and full-document coverage remain genuine.
  const chunks=splitPassages(text);const findings:Finding[]=[];
  for(let i=0;i<chunks.length;i++){
- progress({stage:'analyze',fraction:.5+.48*i/chunks.length,completed:i,total:chunks.length});
  const chunk=chunks[i];const tokens=await tokenizer(chunk.text,{truncation:false,padding:false});
  const ids=tokens.input_ids;const mask=tokens.attention_mask;
- if(Number(ids.dims.at(-1))>512)throw Error('passage_token_limit');
+ if(Number(ids.dims.at(-1))>256){
+  const middle=Math.floor(chunk.text.length/2);
+  const boundaries=[...chunk.text.matchAll(/\s+/gu)].map(m=>m.index!+m[0].length).filter(n=>n>0&&n<chunk.text.length);
+  const cut=boundaries.sort((a,b)=>Math.abs(a-middle)-Math.abs(b-middle))[0] ?? middle;
+  if(cut<=0||cut>=chunk.text.length)throw Error('passage_token_limit');
+  const parts=[{start:chunk.start,end:chunk.start+cut,text:chunk.text.slice(0,cut)},{start:chunk.start+cut,end:chunk.end,text:chunk.text.slice(cut)}].map(p=>({...p,words:countWords(p.text)}));
+  chunks.splice(i,1,...parts);i--;continue;
+ }
+ const covered=findings.reduce((n,f)=>n+f.words,0);
+ progress({stage:'analyze',fraction:.5+.48*covered/countWords(text),completed:i,total:chunks.length});
  const results=await session.run({input_ids:new ort.Tensor('int64',BigInt64Array.from(ids.data as BigInt64Array),ids.dims),attention_mask:new ort.Tensor('int64',BigInt64Array.from(mask.data as BigInt64Array),mask.dims)});
  const logit=Number(results.logits.data[0]);const confidence=1/(1+Math.exp(-logit));findings.push({...chunk,confidence});onFinding?.(findings[findings.length-1]);
  }

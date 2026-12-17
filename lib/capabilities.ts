@@ -8,7 +8,9 @@ export const capabilityRunners: Record<string, CapabilityRunner> = {
   "draft-analysis": async (values, context) => {
     const {analyzeOnDevice} = await import("./detector/client");
     const input = values.txt instanceof File ? values.txt : values.draft;
-    const text = typeof input === "string" ? input : input instanceof File ? await input.text() : "";
+    const {readDraft} = await import("./detector/input");
+    if (typeof input !== 'string' && !(input instanceof File)) throw Error('empty_draft');
+    const text = await readDraft(input, context.signal);
     const assessment = await analyzeOnDevice(text, context.onProgress ?? (() => {}), context.onFinding, context.signal);
     return {status: "success", assessment};
   },

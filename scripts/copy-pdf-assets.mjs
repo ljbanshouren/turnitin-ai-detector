@@ -25,7 +25,18 @@ if (["app", "components", "lib"].some(directory => importsPdf(join(root, directo
     if (!statSync(source).isDirectory()) throw new Error(`Missing PDF engine resource directory: ${name}`);
   }
   mkdirSync(target, { recursive: true });
-  for (const name of resources) cpSync(join(packageRoot, name), join(target, name), { recursive: true, force: true });
+  // Copy files explicitly: Node's native recursive cp fails on some Windows
+  // runners with extended/non-ASCII paths, even when the destination exists.
+  function copyDirectory(source, destination) {
+    mkdirSync(destination, { recursive: true });
+    for (const entry of readdirSync(source, { withFileTypes: true })) {
+      if (entry.isSymbolicLink()) throw new Error('Unexpected PDF resource symlink');
+      const from = join(source, entry.name), to = join(destination, entry.name);
+      if (entry.isDirectory()) copyDirectory(from, to);
+      else writeFileSync(to, readFileSync(from));
+    }
+  }
+  for (const name of resources) copyDirectory(join(packageRoot, name), join(target, name));
   writeFileSync(join(target, "engine-version.json"), JSON.stringify({ package: "pdfjs-dist", version: pkg.version, resources }));
   console.log(`PDF engine resources prepared from pdfjs-dist ${pkg.version}`);
 } else {
