@@ -21,8 +21,8 @@ async function checkedAsset(file: typeof manifest.files[number], update: (n:numb
     for(let attempt=0;;attempt++){
      const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),20000);
      try {
-      const response=await fetch(`${url}?segment=${start}-${end}`,{signal:controller.signal,cache:'no-store',headers:{Range:`bytes=${start}-${end}`}});
-      if(response.status!==206 || response.headers.get('content-range')!==`bytes ${start}-${end}/${file.bytes}`)throw Error('model_range_invalid');
+      const response=await fetch(`/model-assets/${file.path}/${start}-${end}.bin`,{signal:controller.signal});
+      if(!response.ok)throw Error('model_download_failed');
       const data=new Uint8Array(await response.arrayBuffer());
       if(data.length!==end-start+1)throw Error('model_range_truncated');
       bytes.set(data,start);counts[index]=data.length;update(counts.reduce((a,b)=>a+b,0));break;
